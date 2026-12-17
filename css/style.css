@@ -1,0 +1,139 @@
+@layer theme, base, components, utilities;
+@layer components {
+:root {
+  --bg: #080f1b;
+  --panel: #101e30;
+  --mint: #86f5c7;
+  --text: #f2f7ff;
+  --muted: #abbcd2;
+  --line: #283c51;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.wrap { width: min(1120px, 90%); margin: auto; }
+main.wrap { flex: 1; margin: 0 auto 64px; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+section { scroll-margin-top: 145px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.bar, .brand, nav, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bar { justify-content: space-between; padding: 18px 0; }
+.brand { color: var(--text); font-size: 19px; font-weight: bold; }
+nav a { color: var(--muted); font-size: 15px; }
+a, summary, #show, [aria-current], em, b, .cursor { color: var(--mint); font-style: normal; }
+a { text-decoration: none; }
+a:hover, summary:hover, #show:hover { text-decoration: underline; }
+button, input { font: inherit; }
+button, summary, input[type="checkbox"] { cursor: pointer; }
+button { border: 0; background: transparent; padding: 0; }
+h1, h2, h3 { margin: 12px 0; font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
+h1 { font-size: clamp(36px, 5vw, 64px); }
+h2 { font-size: 32px; margin-bottom: 24px; }
+h3 { font-size: 23px; }
+p { color: var(--muted); margin: 0 0 20px; max-width: 65ch; }
+.tag, .strip { font: 13px/1.5 monospace; color: var(--mint); }
+.btn {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: var(--mint);
+  color: var(--bg);
+  font-weight: 700;
+  transition: transform .2s;
+}
+.btn:hover { transform: translateY(-3px); text-decoration: none; }
+.outline-btn { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+.hero, .cards { display: grid; gap: 20px; }
+.hero {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 74px 0;
+  animation: appear .55s ease;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.terminal {
+  position: relative;
+  background: linear-gradient(145deg, #14283b, #0b1422);
+  box-shadow: 0 20px 75px #43efbd12;
+}
+.strip { padding: 0 0 15px 55px; border-bottom: 1px solid var(--line); }
+.strip::before {
+  content: "";
+  position: absolute;
+  top: 31px;
+  left: 25px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff8787;
+  box-shadow: 15px 0 #ffd36b, 30px 0 var(--mint);
+}
+pre { margin: 18px 0 0; font: 15px/1.5 monospace; white-space: pre-wrap; }
+.cards { grid-template-columns: repeat(3, 1fr); }
+.card { display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--mint); }
+.card a { margin-top: auto; }
+
+.auth { max-width: 470px; margin: 42px auto 0; }
+.auth h1 { font-size: 32px; }
+form { display: grid; gap: 10px; margin-bottom: 20px; }
+input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+input:focus { outline: 2px solid var(--mint); }
+input, progress { accent-color: var(--mint); }
+#show { justify-self: start; font-size: 14px; }
+.intro, .lesson { max-width: 790px; margin: 32px auto 0; }
+progress { display: block; width: 100%; margin-top: 10px; }
+details { margin: 6px 0 16px; }
+details p { margin: 10px 0; }
+
+@media (max-width: 1023px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .bar { justify-content: center; }
+}
+@media (max-width: 767px) {
+  .hero, .cards { grid-template-columns: 1fr; }
+  .hero { padding: 36px 0; gap: 30px; }
+  nav { justify-content: center; gap: 5px 12px; }
+  nav a { font-size: 14px; }
+  .bar { padding: 10px 0; gap: 6px; }
+  .panel { padding: 20px; }
+  .strip::before { top: 25px; left: 20px; }
+  .lesson h2 { font-size: 26px; }
+}
+}
