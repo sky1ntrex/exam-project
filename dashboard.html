@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет — Cyber Academy</title>
+  <link rel="icon" href="images/logo.svg">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="33" height="33" alt="">
+        Cyber Academy
+      </a>
+      <nav aria-label="Основное меню" class="flex flex-wrap sm:gap-4 md:gap-5 lg:gap-7">
+        <a href="index.html" class="hover:underline">Главная</a>
+        <a href="index.html#courses" class="hover:underline">Курсы</a>
+        <a href="dashboard.html" aria-current="page" class="hover:underline">Кабинет</a>
+        <a href="login.html" class="hover:underline">Войти</a>
+        <a href="register.html" class="hover:underline">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <span class="tag">Учебный кабинет</span>
+      <h1>Мои уроки</h1>
+      <p>Выполни задание, сверь ответ и отметь урок. Прогресс действует до перезагрузки страницы.</p>
+      <strong id="count" aria-live="polite">Пройдено 0 из 3</strong>
+      <progress aria-label="Прогресс обучения" value="0" max="3"></progress>
+    </section>
+    <section id="linux" class="panel lesson">
+      <span class="tag">Терминал</span>
+      <h2>Linux & Bash</h2>
+      <p>Команда pwd показывает текущую папку. Если результат — /home/student, то файл notes.txt в этой папке имеет полный путь /home/student/notes.txt.</p>
+      <p><strong>Задание.</strong> Запиши полный путь к файлу plan.txt в той же папке.</p>
+      <details>
+        <summary>Сверить ответ</summary>
+        <p>/home/student/plan.txt</p>
+      </details>
+      <label><input type="checkbox" class="done"> Урок пройден</label>
+    </section>
+    <section id="net" class="panel lesson">
+      <span class="tag">DNS</span>
+      <h2>Компьютерные сети</h2>
+      <p>DNS помогает найти IP-адрес по имени сайта. Например, браузеру нужен адрес сервера для example.org. Ответ может уже храниться в кэше устройства.</p>
+      <p><strong>Задание.</strong> Что из двух является доменным именем — example.org или 192.0.2.1?</p>
+      <details>
+        <summary>Сверить ответ</summary>
+        <p>example.org — доменное имя. 192.0.2.1 — пример IPv4-адреса.</p>
+      </details>
+      <label><input type="checkbox" class="done"> Урок пройден</label>
+    </section>
+    <section id="web" class="panel lesson">
+      <span class="tag">HTTP</span>
+      <h2>Основы веба</h2>
+      <p>Браузер запрашивает страницу, а сервер отвечает кодом статуса и может вернуть содержимое. Код 200 означает успешный запрос, 404 — ресурс не найден.</p>
+      <p><strong>Задание.</strong> Сайт открывается, но старая ссылка на статью выдаёт 404. Что это значит?</p>
+      <details>
+        <summary>Сверить ответ</summary>
+        <p>Сервер ответил, но не нашёл ресурс по этому адресу. Стоит проверить ссылку.</p>
+      </details>
+      <label><input type="checkbox" class="done"> Урок пройден</label>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Cyber Academy · Учебный проект</span>
+      <a href="index.html#courses">Все курсы ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
