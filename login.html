@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Cyber Academy</title>
+  <link rel="icon" href="images/logo.svg">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="33" height="33" alt="">
+        Cyber Academy
+      </a>
+      <nav aria-label="Основное меню" class="flex flex-wrap sm:gap-4 md:gap-5 lg:gap-7">
+        <a href="index.html" class="hover:underline">Главная</a>
+        <a href="index.html#courses" class="hover:underline">Курсы</a>
+        <a href="dashboard.html" class="hover:underline">Кабинет</a>
+        <a href="login.html" aria-current="page" class="hover:underline">Войти</a>
+        <a href="register.html" class="hover:underline">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel auth sm:p-8 md:p-10">
+      <span class="tag">Cyber Academy</span>
+      <h1>Вход</h1>
+      <p>Демо без создания аккаунта. Используй вымышленные данные.</p>
+      <form action="dashboard.html" autocomplete="off">
+        <label for="email">Электронная почта</label>
+        <input id="email" type="email" required placeholder="student@example.com"
+               class="w-full rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-400">
+        <label for="password">Пароль (от 8 символов)</label>
+        <input id="password" type="password" required minlength="8" autocomplete="off"
+               class="w-full rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-400">
+        <button id="show" type="button">Показать пароль</button>
+        <label><input type="checkbox"> Запомнить меня (демо)</label>
+        <button class="btn hover:brightness-110" type="submit">Войти →</button>
+      </form>
+      <p>Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Cyber Academy · Учебный проект</span>
+      <a href="index.html#courses">Все курсы ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
