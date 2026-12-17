@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная — Cyber Academy</title>
+  <link rel="icon" href="images/logo.svg">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" width="33" height="33" alt="">
+        Cyber Academy
+      </a>
+      <nav aria-label="Основное меню" class="flex flex-wrap sm:gap-4 md:gap-5 lg:gap-7">
+        <a href="index.html" aria-current="page" class="hover:underline">Главная</a>
+        <a href="index.html#courses" class="hover:underline">Курсы</a>
+        <a href="dashboard.html" class="hover:underline">Кабинет</a>
+        <a href="login.html" class="hover:underline">Войти</a>
+        <a href="register.html" class="hover:underline">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero grid items-center md:grid-cols-2 gap-8 lg:gap-16">
+      <div>
+        <span class="tag">Кибербезопасность для начинающих</span>
+        <h1>Изучай цифровой мир.<br><em>Защищай его.</em></h1>
+        <p>Начни с терминала, узнай, как работает интернет, и научись понимать ответы веб-сервера.</p>
+        <div class="actions">
+          <a class="btn hover:brightness-110" href="register.html">Регистрация →</a>
+          <a class="btn outline-btn" href="login.html">Войти</a>
+        </div>
+      </div>
+      <aside class="panel terminal" aria-label="Пример работы в терминале">
+        <div class="strip">student@academy — bash</div>
+        <pre><b>$</b> pwd
+/home/student
+
+<b>$</b> ls
+courses  notes.txt
+
+<b>$</b> ls courses
+linux  networks  web
+
+<b>$</b> <span class="cursor">▌</span></pre>
+      </aside>
+    </section>
+
+    <section id="courses">
+      <h2>Вводные курсы</h2>
+      <div class="cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="panel card">
+          <span class="tag">Терминал</span>
+          <h3>Linux & Bash</h3>
+          <p>Научись читать путь к файлу и ориентироваться в папках.</p>
+          <a href="dashboard.html#linux">Открыть урок →</a>
+        </article>
+        <article class="panel card">
+          <span class="tag">DNS</span>
+          <h3>Компьютерные сети</h3>
+          <p>Разберись, как браузер находит сайт по доменному имени.</p>
+          <a href="dashboard.html#net">Открыть урок →</a>
+        </article>
+        <article class="panel card">
+          <span class="tag">HTTP</span>
+          <h3>Основы веба</h3>
+          <p>Прочитай ответ сервера и пойми, что означает код статуса.</p>
+          <a href="dashboard.html#web">Открыть урок →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Cyber Academy · Учебный проект</span>
+      <a href="index.html#courses">Все курсы ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
