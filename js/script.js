@@ -48,3 +48,4 @@ if (bar) {
     lesson.addEventListener("change", updateProgress);
   }
 }
+
